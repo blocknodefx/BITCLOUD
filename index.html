@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BiTCLOUD is building an accessible AI Agent Cloud for Web3. Intelligent agents. Decentralized infrastructure. Accessible innovation.">
+  <title>BiTCLOUD | Decentralized AI Agent Cloud</title>
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #101e31;
+      --blue: #3987ff;
+      --cyan: #32d5ed;
+      --white: #f5f8ff;
+      --muted: #a9b8cc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid #1d3048;
+      position: sticky;
+      top: 0;
+      background: rgba(7, 17, 31, 0.96);
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .hero {
+      padding: 110px 0 100px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, #153c69 0%, transparent 65%);
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 13px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.12;
+      margin: 22px 0;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 7px;
+      background: var(--blue);
+      color: white;
+      font-weight: bold;
+      margin: 6px;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #246bd4;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .about-text {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #213750;
+      border-radius: 12px;
+      padding: 25px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+    }
+
+    .card .symbol {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 10px;
+      background: #173a51;
+      color: var(--cyan);
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    .token {
+      background: linear-gradient(120deg, #102d50, #10213a);
+      border: 1px solid #28527d;
+      border-radius: 16px;
+      padding: 45px 25px;
+      text-align: center;
+    }
+
+    .token h2 {
+      font-size: 38px;
+      color: var(--cyan);
+    }
+
+    .token p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 12px auto;
+    }
+
+    .roadmap {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .phase {
+      border-left: 3px solid var(--blue);
+      padding: 5px 0 25px 25px;
+      margin-left: 10px;
+    }
+
+    .phase h3 {
+      color: var(--cyan);
+    }
+
+    .phase p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(120deg, #102d50, #07111f);
+    }
+
+    footer {
+      border-top: 1px solid #1d3048;
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 75px 0;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">BiT<span>CLOUD</span></a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#agents">AI Agents</a>
+        <a href="#ecosystem">$BiTC</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">The Future of AI Meets Web3</div>
+
+      <h1>
+        Intelligent Agents.<br>
+        <span>Decentralized Future.</span>
+      </h1>
+
+      <p>
+        BiTCLOUD is building an accessible AI Agent Cloud
+        for Web3 — bringing intelligent automation,
+        digital intelligence and decentralized computing
+        closer to everyone.
+      </p>
+
+      <a href="#agents" class="button">Explore Our Vision</a>
+      <a href="#about" class="button button-outline">Discover BiTCLOUD</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>What is BiTCLOUD?</h2>
+        <p>Building intelligent infrastructure for the decentralized world.</p>
+      </div>
+
+      <div class="about-text">
+        <p>
+          BiTCLOUD is an early-stage project focused on
+          developing intelligent AI agents and exploring
+          decentralized computing for the Web3 ecosystem.
+          Our vision is to make AI-powered research,
+          automation and digital services more accessible
+          to individuals, developers and businesses.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our AI Agent Hub</h2>
+        <p>Specialized intelligent assistants planned for the platform.</p>
+      </div>
+
+      <div class="grid">
+
+        <div class="card">
+          <div class="symbol">🔎</div>
+          <h3>Web3 Research Agent</h3>
+          <p>Explore blockchain projects, Web3 developments and digital innovation.</p>
+          <span class="tag">Planned</span>
+        </div>
+
+        <div class="card">
+          <div class="symbol">📊</div>
+          <h3>Crypto Analysis Agent</h3>
+          <p>Organize crypto project information and support informed research.</p>
+          <span class="tag">Planned</span>
+        </div>
+
+        <div class="card">
+          <div class="symbol">✍️</div>
+          <h3>Content Creation Agent</h3>
+          <p>Assist with social media content, writing and digital communication.</p>
+          <span class="tag">Planned</span>
+        </div>
+
+        <div class="card">
+          <div class="symbol">🚀</div>
+          <h3>Marketing Strategy Agent</h3>
+          <p>Support campaign planning, audience engagement and growth strategies.</p>
+          <span class="tag">Planned</span>
+        </div>
+
+        <div class="card">
+          <div class="symbol">🤖</div>
+          <h3>General AI Assistant</h3>
+          <p>Help users with everyday research, ideas and productivity tasks.</p>
+          <span class="tag">Planned</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="ecosystem">
+    <div class="container">
+      <div class="token">
+        <div class="eyebrow">The Ecosystem Token</div>
+        <h2>$BiTC</h2>
+        <p>
+          $BiTC is the planned native token of the BiTCLOUD
+          ecosystem. Its proposed role and utility will be
+          defined alongside the development of real platform
+          services and the wider ecosystem.
+        </p>
+        <span class="tag">Ecosystem Development</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Development Roadmap</h2>
+        <p>A progressive journey from foundation to infrastructure.</p>
+      </div>
+
+      <div class="roadmap">
+
+        <div class="phase">
+          <h3>Phase 1 — Foundation</h3>
+          <p>Project documentation, identity, website and architecture.</p>
+        </div>
+
+        <div class="phase">
+          <h3>Phase 2 — AI Agent Development</h3>
+          <p>Build and integrate our first specialized AI agents.</p>
+        </div>
+
+        <div class="phase">
+          <h3>Phase 3 — Platform Expansion</h3>
+          <p>User accounts, dashboards and agent management.</p>
+        </div>
+
+        <div class="phase">
+          <h3>Phase 4 — Decentralized Infrastructure</h3>
+          <p>Explore computing provider connections and scalable deployment.</p>
+        </div>
+
+        <div class="phase">
+          <h3>Phase 5 — Ecosystem Development</h3>
+          <p>Develop token utility, blockchain integration and community participation.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="section-title">
+        <h2>Build the Future With Us</h2>
+        <p>
+          The decentralized AI revolution is an opportunity
+          to build something meaningful.
+        </p>
+      </div>
+
+      <a href="https://github.com/blocknodefx/BITCLOUD"
+         target="_blank" rel="noopener noreferrer"
+         class="button">View Our GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>BiTCLOUD</strong> — Decentralized AI Agent Cloud for Web3.</p>
+    <p>Intelligent Agents. Decentralized Infrastructure. Accessible Innovation.</p>
+    <p>© <span id="year"></span> BiTCLOUD. All rights reserved.</p>
+    <p>Early-stage project. Features described as planned are not yet live.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
